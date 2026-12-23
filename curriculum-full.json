@@ -1,0 +1,303 @@
+{
+  "version": "2.0.0",
+  "meta": {
+    "title": "Thai Script & Tone Path",
+    "defaultVoice": "th-TH-PremwadeeNeural",
+    "altVoice": "th-TH-NiwatNeural",
+    "tones": ["mid", "low", "falling", "high", "rising"],
+    "toneColors": {
+      "mid": "#64748b",
+      "low": "#2563eb",
+      "falling": "#dc2626",
+      "high": "#d97706",
+      "rising": "#16a34a"
+    }
+  },
+  "units": [
+    {
+      "id": "unit_1",
+      "order": 1,
+      "title": "Core Foundations: Mid Class & First Loops",
+      "description": "Learn loop-first strokes, mid-class consonants, and long live vowels.",
+      "unlockXp": 0,
+      "lessons": [
+        {
+          "id": "u1_l1",
+          "title": "Your First Syllables",
+          "xp": 20,
+          "cards": [
+            {
+              "id": "u1_l1_c1",
+              "type": "intro",
+              "thai": "กา",
+              "roman": "kaa",
+              "meaning": "crow / kettle",
+              "audio": "audio/u1/kaa_mid.mp3",
+              "hideRomanByDefault": true,
+              "toneFormula": {
+                "consonant": "ก",
+                "class": "mid",
+                "vowel": "า",
+                "vowelLength": "long",
+                "ending": "live",
+                "mark": "none",
+                "resultTone": "mid"
+              }
+            },
+            {
+              "id": "u1_l1_c2",
+              "type": "trace_recall",
+              "promptMode": "audio_only",
+              "targetChar": "ก",
+              "audio": "audio/u1/gor_gai.mp3",
+              "meaning": "g/k sound (mid class)",
+              "strokeValidation": {
+                "requiresLoopFirst": false,
+                "startHint": "Start bottom-left, curve up into the beak, then straight down right."
+              }
+            },
+            {
+              "id": "u1_l1_c3",
+              "type": "trace_recall",
+              "promptMode": "audio_only",
+              "targetChar": "มา",
+              "audio": "audio/u1/maa_mid.mp3",
+              "meaning": "to come",
+              "strokeValidation": {
+                "requiresLoopFirst": true,
+                "firstLoopDirection": "clockwise",
+                "startHint": "Draw the small loop on ม first, then sweep down and around."
+              }
+            },
+            {
+              "id": "u1_l1_c4",
+              "type": "pitch_speak",
+              "thai": "มา",
+              "roman": "maa",
+              "meaning": "to come",
+              "audio": "audio/u1/maa_mid.mp3",
+              "targetContour": "mid",
+              "toleranceHz": 18
+            },
+            {
+              "id": "u1_l1_c5",
+              "type": "tone_rule",
+              "thai": "กา",
+              "audio": "audio/u1/kaa_mid.mp3",
+              "revealAudioAfterAnswer": true,
+              "toneFormula": {
+                "class": "mid",
+                "vowelLength": "long",
+                "ending": "live",
+                "mark": "none"
+              },
+              "options": ["mid", "low", "falling", "rising"],
+              "answer": "mid",
+              "explanation": "Mid-class consonant + long live vowel + no tone mark = Mid tone."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit_2",
+      "order": 2,
+      "title": "Minimal Pairs: Tones That Change Meaning",
+      "description": "Train your ear on high-contrast tone triplets before peeking at romanization.",
+      "unlockXp": 20,
+      "lessons": [
+        {
+          "id": "u2_l1",
+          "title": "Come, Horse, or Dog?",
+          "xp": 25,
+          "cards": [
+            {
+              "id": "u2_l1_c1",
+              "type": "intro",
+              "thai": "ม้า",
+              "roman": "máa",
+              "meaning": "horse",
+              "audio": "audio/u2/maa_high.mp3",
+              "hideRomanByDefault": true,
+              "toneFormula": {
+                "consonant": "ม",
+                "class": "low",
+                "vowel": "า",
+                "vowelLength": "long",
+                "ending": "live",
+                "mark": "mai_tho",
+                "resultTone": "high"
+              }
+            },
+            {
+              "id": "u2_l1_c2",
+              "type": "minimal_pair",
+              "prompt": "Tap the word you hear",
+              "audio": "audio/u2/maa_rising.mp3",
+              "hideRomanByDefault": true,
+              "options": [
+                { "thai": "มา", "meaning": "come", "tone": "mid" },
+                { "thai": "ม้า", "meaning": "horse", "tone": "high" },
+                { "thai": "หมา", "meaning": "dog", "tone": "rising" }
+              ],
+              "answer": "หมา"
+            },
+            {
+              "id": "u2_l1_c3",
+              "type": "minimal_pair",
+              "prompt": "Tap the word you hear",
+              "audio": "audio/u2/maa_high.mp3",
+              "hideRomanByDefault": true,
+              "options": [
+                { "thai": "มา", "meaning": "come", "tone": "mid" },
+                { "thai": "ม้า", "meaning": "horse", "tone": "high" },
+                { "thai": "หมา", "meaning": "dog", "tone": "rising" }
+              ],
+              "answer": "ม้า"
+            },
+            {
+              "id": "u2_l1_c4",
+              "type": "pitch_speak",
+              "thai": "หมา",
+              "roman": "mǎa",
+              "meaning": "dog",
+              "audio": "audio/u2/maa_rising.mp3",
+              "targetContour": "rising",
+              "toleranceHz": 20
+            },
+            {
+              "id": "u2_l1_c5",
+              "type": "tone_rule",
+              "thai": "ค้า",
+              "audio": "audio/u2/khaa_high.mp3",
+              "revealAudioAfterAnswer": true,
+              "toneFormula": {
+                "class": "low",
+                "vowelLength": "long",
+                "ending": "live",
+                "mark": "mai_tho"
+              },
+              "options": ["low", "falling", "high", "rising"],
+              "answer": "high",
+              "explanation": "Low-class consonant + ไม้โท (mai tho) shifts to a High tone."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit_3",
+      "order": 3,
+      "title": "Dead Endings & High-Class Traps",
+      "description": "Contrast short/stop endings and compare High vs. Low class with the same mark.",
+      "unlockXp": 45,
+      "lessons": [
+        {
+          "id": "u3_l1",
+          "title": "Live vs. Dead Endings",
+          "xp": 25,
+          "cards": [
+            {
+              "id": "u3_l1_c1",
+              "type": "tone_rule",
+              "thai": "กัด",
+              "audio": "audio/u3/kat_low.mp3",
+              "revealAudioAfterAnswer": true,
+              "toneFormula": {
+                "class": "mid",
+                "vowelLength": "short",
+                "ending": "dead",
+                "mark": "none"
+              },
+              "options": ["mid", "low", "falling", "high"],
+              "answer": "low",
+              "explanation": "Mid-class + dead stop ending (-ด) with no mark = Low tone."
+            },
+            {
+              "id": "u3_l1_c2",
+              "type": "minimal_pair",
+              "prompt": "Distinguish Low vs. Falling (same tone mark!)",
+              "audio": "audio/u3/khaa_low.mp3",
+              "hideRomanByDefault": true,
+              "options": [
+                { "thai": "ขา", "meaning": "leg", "tone": "rising" },
+                { "thai": "ข่า", "meaning": "galangal", "tone": "low" },
+                { "thai": "ค่า", "meaning": "value / price", "tone": "falling" }
+              ],
+              "answer": "ข่า"
+            },
+            {
+              "id": "u3_l1_c3",
+              "type": "trace_recall",
+              "promptMode": "audio_only",
+              "targetChar": "ข",
+              "audio": "audio/u3/khor_khai.mp3",
+              "meaning": "kh sound (high class)",
+              "strokeValidation": {
+                "requiresLoopFirst": true,
+                "firstLoopDirection": "counterclockwise",
+                "startHint": "Start with the top-left loop moving counterclockwise."
+              }
+            },
+            {
+              "id": "u3_l1_c4",
+              "type": "pitch_speak",
+              "thai": "ค่า",
+              "roman": "khâa",
+              "meaning": "value / price",
+              "audio": "audio/u3/khaa_falling.mp3",
+              "targetContour": "falling",
+              "toleranceHz": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit_4",
+      "order": 4,
+      "title": "Reading Unspaced Thai",
+      "description": "Slice real unspaced phrases into words using your script and tone instincts.",
+      "unlockXp": 70,
+      "lessons": [
+        {
+          "id": "u4_l1",
+          "title": "Everyday Phrases",
+          "xp": 30,
+          "cards": [
+            {
+              "id": "u4_l1_c1",
+              "type": "boundary_slice",
+              "prompt": "Tap where the word breaks belong",
+              "unspacedText": "ฉันกินข้าว",
+              "audio": "audio/u4/chan_gin_khaao.mp3",
+              "correctSegments": ["ฉัน", "กิน", "ข้าว"],
+              "meaning": "I eat rice / I am eating",
+              "breakIndices": [3, 6]
+            },
+            {
+              "id": "u4_l1_c2",
+              "type": "boundary_slice",
+              "prompt": "Tap where the word breaks belong",
+              "unspacedText": "ไปตลาด",
+              "audio": "audio/u4/pai_talaat.mp3",
+              "correctSegments": ["ไป", "ตลาด"],
+              "meaning": "go to the market",
+              "breakIndices": [2]
+            },
+            {
+              "id": "u4_l1_c3",
+              "type": "pitch_speak",
+              "thai": "ข้าว",
+              "roman": "khâao",
+              "meaning": "rice",
+              "audio": "audio/u4/khaao_falling.mp3",
+              "targetContour": "falling",
+              "toleranceHz": 20
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
