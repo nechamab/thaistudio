@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0F766E" />
+  <meta name="theme-color" content="#0F6E6E" />
   <title>Thai Studio — Guided Script &amp; Tone</title>
   <style>
     :root {
-      --bg: #FAF9F6;
+      --bg: #F7F6F2;
       --surface: #FFFFFF;
-      --surface-soft: #F3F1EC;
-      --ink: #1E293B;
+      --surface-soft: #F1EFEA;
+      --ink: #1F2933;
       --ink-muted: #64748B;
       --border: #E2E8F0;
-      --accent: #0F766E;
-      --accent-hover: #115E59;
+      --accent: #0F6E6E;
+      --accent-hover: #0C5959;
       --accent-soft: #CCFBF1;
-      --accent-ink: #134E4A;
+      --accent-ink: #115E59;
 
-      --tone-mid: #0F766E;
+      --tone-mid: #0F6E6E;
       --tone-low: #B45309;
       --tone-falling: #BE123C;
       --tone-high: #4338CA;
       --tone-rising: #0369A1;
 
       --class-mid-bg: #CCFBF1;
-      --class-mid-ink: #0F766E;
+      --class-mid-ink: #0F6E6E;
       --class-high-bg: #FEF3C7;
       --class-high-ink: #B45309;
       --class-low-bg: #E0E7FF;
@@ -33,9 +33,9 @@
 
       --radius: 20px;
       --radius-sm: 14px;
-      --shadow: 0 10px 30px rgba(30, 41, 59, 0.05);
+      --shadow: 0 10px 30px rgba(31, 41, 51, 0.05);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-thai: "Sarabun", "Thonburi", "Leelawadee UI", "Noto Sans Thai", sans-serif;
+      --font-thai: "Noto Sans Thai", "Thonburi", "Leelawadee UI", sans-serif;
     }
 
     * {
@@ -76,7 +76,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(250, 249, 246, 0.94);
+      background: rgba(247, 246, 242, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
@@ -490,7 +490,7 @@
       width: 100%;
       background: #F0FDFA;
       border: 1px solid #99F6E4;
-      color: #134E4A;
+      color: #115E59;
       border-radius: 12px;
       padding: 12px 14px;
       font-size: 0.84rem;
@@ -501,7 +501,7 @@
       display: block;
     }
 
-    /* Step 1: X-Ray */
+    /* Stage Center */
     .stage-center {
       display: flex;
       flex-direction: column;
@@ -554,7 +554,7 @@
       color: #FFFFFF;
     }
 
-    /* Step 2: Handwriting Canvas */
+    /* Handwriting Canvas */
     .canvas-box {
       position: relative;
       width: 100%;
@@ -583,7 +583,49 @@
     }
 
     .canvas-status.good {
-      color: #0F766E;
+      color: #0F6E6E;
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .adjust-dot-btn {
+      background: transparent;
+      border: 1px dashed #CBD5E1;
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .adjust-dot-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .adjust-dot-btn.active {
+      background: #FEF3C7;
+      border-style: solid;
+      border-color: #D97706;
+      color: #92400E;
+    }
+
+    .reset-dot-btn {
+      background: none;
+      border: none;
+      color: #BE123C;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      padding: 4px 6px;
     }
 
     /* Step 3: Pitch Contour */
@@ -654,7 +696,7 @@
       width: 100%;
       background: #CCFBF1;
       border: 1px solid #99F6E4;
-      color: #134E4A;
+      color: #115E59;
       border-radius: 14px;
       padding: 10px 16px;
       display: flex;
@@ -857,7 +899,7 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 60;
-      background: #1E293B;
+      background: #1F2933;
       color: #FFFFFF;
       padding: 10px 18px;
       border-radius: 999px;
@@ -947,8 +989,8 @@
       </div>
 
       <div class="bottom-nav">
-        <button type="button" class="btn-secondary" id="lessonPrevBtn">Back</button>
-        <button type="button" class="btn-primary" id="lessonNextBtn">Next</button>
+        <button type="button" class="btn-secondary" id="lessonPrevBtn">&larr; Prev</button>
+        <button type="button" class="btn-primary" id="lessonNextBtn">Next &rarr;</button>
       </div>
     </section>
 
@@ -997,6 +1039,14 @@
       </div>
 
       <div>
+        <h3 style="font-size: 0.88rem; font-weight: 700; margin-bottom: 8px;">Speech Voice</h3>
+        <select id="voiceSelect" style="width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: 0.86rem;">
+          <option value="auto">Default Thai (th-TH)</option>
+          <option value="slow">Slow Learner Pace (0.65x)</option>
+        </select>
+      </div>
+
+      <div>
         <h3 style="font-size: 0.88rem; font-weight: 700; margin-bottom: 8px;">Per-Tone Accuracy</h3>
         <div id="settingsToneBars"></div>
       </div>
@@ -1014,7 +1064,55 @@
     (function () {
       'use strict';
 
-      var STORAGE_KEY = 'thai_studio_guided_v1';
+      var STORAGE_KEY = 'thai_studio_guided_v2';
+      var CUSTOM_DOTS_KEY = 'thai_studio_custom_dots_v1';
+
+      // Normalized coordinates [0..1] inside the centered glyph's ink bounding box.
+      var GLYPH_START_MAP = {
+        'ก': { x: 0.14, y: 0.94 },
+        'ข': { x: 0.22, y: 0.22 },
+        'ค': { x: 0.22, y: 0.42 },
+        'ง': { x: 0.78, y: 0.20 },
+        'จ': { x: 0.40, y: 0.48 },
+        'ฉ': { x: 0.24, y: 0.20 },
+        'ช': { x: 0.22, y: 0.22 },
+        'ซ': { x: 0.22, y: 0.24 },
+        'ด': { x: 0.56, y: 0.62 },
+        'ต': { x: 0.56, y: 0.62 },
+        'ท': { x: 0.20, y: 0.22 },
+        'น': { x: 0.16, y: 0.20 },
+        'บ': { x: 0.16, y: 0.20 },
+        'ป': { x: 0.16, y: 0.38 },
+        'ผ': { x: 0.18, y: 0.22 },
+        'พ': { x: 0.16, y: 0.22 },
+        'ม': { x: 0.18, y: 0.20 },
+        'ร': { x: 0.34, y: 0.84 },
+        'ล': { x: 0.30, y: 0.80 },
+        'ว': { x: 0.32, y: 0.82 },
+        'ส': { x: 0.30, y: 0.80 },
+        'ห': { x: 0.18, y: 0.22 },
+        'อ': { x: 0.38, y: 0.50 },
+        'ฮ': { x: 0.38, y: 0.58 }
+      };
+
+      function loadCustomDots() {
+        try {
+          var raw = localStorage.getItem(CUSTOM_DOTS_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      var customDots = loadCustomDots();
+
+      function saveCustomDots() {
+        try {
+          localStorage.setItem(CUSTOM_DOTS_KEY, JSON.stringify(customDots));
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
 
       var LESSONS = [
         {
@@ -1040,25 +1138,25 @@
       ];
 
       var ITEMS = [
-        { id: 'c01', lesson: 1, thai: 'ก', word: 'กา', roman: 'gaa', meaning: 'Crow / Kettle', name: 'Ko Kai (chicken)', consonantClass: 'Mid', tone: 'Mid', startX: 0.36, startY: 0.72, hint: 'Mid-class + live vowel = flat Mid tone. Start at the bottom-left foot and go straight up (no loop).' },
-        { id: 'c02', lesson: 1, thai: 'ข', word: 'ขา', roman: 'khaa', meaning: 'Leg', name: 'Kho Khai (egg)', consonantClass: 'High', tone: 'Rising', startX: 0.32, startY: 0.35, hint: 'High-class + live vowel = Rising tone. Begin with a small clockwise loop at the top-left.' },
-        { id: 'c03', lesson: 1, thai: 'ค', word: 'คา', roman: 'khaa', meaning: 'Stuck / Thatch grass', name: 'Kho Khwai (buffalo)', consonantClass: 'Low', tone: 'Mid', startX: 0.48, startY: 0.56, hint: 'Low-class + live vowel = Mid tone. Start with an inner clockwise loop, then arch over.' },
+        { id: 'c01', lesson: 1, thai: 'ก', word: 'กา', roman: 'gaa', meaning: 'Crow / Kettle', name: 'Ko Kai (chicken)', consonantClass: 'Mid', tone: 'Mid', hint: 'Mid-class + live vowel = flat Mid tone. Start at the bottom-left foot and go straight up (no loop).' },
+        { id: 'c02', lesson: 1, thai: 'ข', word: 'ขา', roman: 'khaa', meaning: 'Leg', name: 'Kho Khai (egg)', consonantClass: 'High', tone: 'Rising', hint: 'High-class + live vowel = Rising tone. Begin with a small clockwise loop at the top-left.' },
+        { id: 'c03', lesson: 1, thai: 'ค', word: 'คา', roman: 'khaa', meaning: 'Stuck / Thatch grass', name: 'Kho Khwai (buffalo)', consonantClass: 'Low', tone: 'Mid', hint: 'Low-class + live vowel = Mid tone. Start with an inner clockwise loop, then arch over.' },
 
-        { id: 'c04', lesson: 2, thai: 'ง', word: 'งา', roman: 'ngaa', meaning: 'Sesame / Tusk', name: 'Ngo Ngu (snake)', consonantClass: 'Low', tone: 'Mid', startX: 0.52, startY: 0.28, hint: 'Low-class live syllable = Mid tone. Start with the top loop and drop straight down, flicking left.' },
-        { id: 'c05', lesson: 2, thai: 'จ', word: 'จ่า', roman: 'jaa', meaning: 'Sergeant', name: 'Cho Chan (plate)', consonantClass: 'Mid', tone: 'Low', startX: 0.46, startY: 0.54, hint: 'Mid-class + Mai Ek = Low tone. Roll the inner loop counter-clockwise before curving up.' },
-        { id: 'c06', lesson: 2, thai: 'ฉ', word: 'ฉา', roman: 'chaa', meaning: 'Cymbals', name: 'Cho Ching (cymbals)', consonantClass: 'High', tone: 'Rising', startX: 0.36, startY: 0.36, hint: 'High-class live syllable = Rising tone. Start at the top-left loop and sweep around cleanly.' },
+        { id: 'c04', lesson: 2, thai: 'ง', word: 'งา', roman: 'ngaa', meaning: 'Sesame / Tusk', name: 'Ngo Ngu (snake)', consonantClass: 'Low', tone: 'Mid', hint: 'Low-class live syllable = Mid tone. Start with the top loop and drop straight down, flicking left.' },
+        { id: 'c05', lesson: 2, thai: 'จ', word: 'จ่า', roman: 'jaa', meaning: 'Sergeant', name: 'Cho Chan (plate)', consonantClass: 'Mid', tone: 'Low', hint: 'Mid-class + Mai Ek = Low tone. Roll the inner loop counter-clockwise before curving up.' },
+        { id: 'c06', lesson: 2, thai: 'ฉ', word: 'ฉา', roman: 'chaa', meaning: 'Cymbals', name: 'Cho Ching (cymbals)', consonantClass: 'High', tone: 'Rising', hint: 'High-class live syllable = Rising tone. Start at the top-left loop and sweep around cleanly.' },
 
-        { id: 'c07', lesson: 3, thai: 'ช', word: 'ช้า', roman: 'chaa', meaning: 'Slow', name: 'Cho Chang (elephant)', consonantClass: 'Low', tone: 'High', startX: 0.32, startY: 0.36, hint: 'Low-class + Mai Tho = High tone. Like ข ไข่ with a small notch and rising tail.' },
-        { id: 'c08', lesson: 3, thai: 'ด', word: 'ด่า', roman: 'daa', meaning: 'To scold', name: 'Do Dek (child)', consonantClass: 'Mid', tone: 'Low', startX: 0.53, startY: 0.56, hint: 'Mid-class + Mai Ek = Low tone. Inner loop rolls counter-clockwise before arching over.' },
-        { id: 'c09', lesson: 3, thai: 'ต', word: 'ต้า', roman: 'dtaa', meaning: 'Step / Level', name: 'To Tao (turtle)', consonantClass: 'Mid', tone: 'Falling', startX: 0.53, startY: 0.56, hint: 'Mid-class + Mai Tho = Falling tone. Same CCW start as ด with a double-arch top.' },
+        { id: 'c07', lesson: 3, thai: 'ช', word: 'ช้า', roman: 'chaa', meaning: 'Slow', name: 'Cho Chang (elephant)', consonantClass: 'Low', tone: 'High', hint: 'Low-class + Mai Tho = High tone. Like ข ไข่ with a small notch and rising tail.' },
+        { id: 'c08', lesson: 3, thai: 'ด', word: 'ด่า', roman: 'daa', meaning: 'To scold', name: 'Do Dek (child)', consonantClass: 'Mid', tone: 'Low', hint: 'Mid-class + Mai Ek = Low tone. Inner loop rolls counter-clockwise before arching over.' },
+        { id: 'c09', lesson: 3, thai: 'ต', word: 'ต้า', roman: 'dtaa', meaning: 'Step / Level', name: 'To Tao (turtle)', consonantClass: 'Mid', tone: 'Falling', hint: 'Mid-class + Mai Tho = Falling tone. Same CCW start as ด with a double-arch top.' },
 
-        { id: 'c10', lesson: 4, thai: 'ท', word: 'ท่า', roman: 'thaa', meaning: 'Pier / Posture', name: 'Tho Thahan (soldier)', consonantClass: 'Low', tone: 'Falling', startX: 0.32, startY: 0.34, hint: 'Low-class + Mai Tho = Falling tone. Start at the top-left loop and angle down to the baseline.' },
-        { id: 'c11', lesson: 4, thai: 'น', word: 'นา', roman: 'naa', meaning: 'Rice paddy', name: 'No Nu (mouse)', consonantClass: 'Low', tone: 'Mid', startX: 0.32, startY: 0.34, hint: 'Low-class live syllable = Mid tone. Drop down, cross right to a small loop, and go straight up.' },
-        { id: 'c12', lesson: 4, thai: 'บ', word: 'บ้า', roman: 'baa', meaning: 'Crazy', name: 'Bo Baimai (leaf)', consonantClass: 'Mid', tone: 'Falling', startX: 0.30, startY: 0.34, hint: 'Mid-class + Mai Tho = Falling tone. Top-left clockwise loop drops into a wide square bowl.' }
+        { id: 'c10', lesson: 4, thai: 'ท', word: 'ท่า', roman: 'thaa', meaning: 'Pier / Posture', name: 'Tho Thahan (soldier)', consonantClass: 'Low', tone: 'Falling', hint: 'Low-class + Mai Tho = Falling tone. Start at the top-left loop and angle down to the baseline.' },
+        { id: 'c11', lesson: 4, thai: 'น', word: 'นา', roman: 'naa', meaning: 'Rice paddy', name: 'No Nu (mouse)', consonantClass: 'Low', tone: 'Mid', hint: 'Low-class live syllable = Mid tone. Drop down, cross right to a small loop, and go straight up.' },
+        { id: 'c12', lesson: 4, thai: 'บ', word: 'บ้า', roman: 'baa', meaning: 'Crazy', name: 'Bo Baimai (leaf)', consonantClass: 'Mid', tone: 'Falling', hint: 'Mid-class + Mai Tho = Falling tone. Top-left clockwise loop drops into a wide square bowl.' }
       ];
 
       var TONE_COLORS = {
-        Mid: '#0F766E',
+        Mid: '#0F6E6E',
         Low: '#B45309',
         Falling: '#BE123C',
         High: '#4338CA',
@@ -1075,7 +1173,7 @@
 
       var STEP_INSTRUCTIONS = {
         1: 'Tap Play Audio to hear the syllable, then notice its class and tone.',
-        2: 'Start at the green dot and trace the letter with your finger, mouse, or Pencil.',
+        2: 'Start at the glowing green dot and trace the letter with your finger or Pencil.',
         3: 'Match the target pitch curve below. Tap Start Mic to test your voice.',
         4: 'Listen without looking first, then tap the card to reveal and grade yourself.'
       };
@@ -1087,6 +1185,7 @@
           currentItemIndex: 0,
           completedLessons: [],
           masteryMap: {},
+          voiceMode: 'auto',
           toneStats: {
             Mid: { correct: 0, total: 0 },
             Low: { correct: 0, total: 0 },
@@ -1109,6 +1208,7 @@
             currentItemIndex: parsed.currentItemIndex || 0,
             completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons : [],
             masteryMap: parsed.masteryMap || {},
+            voiceMode: parsed.voiceMode || 'auto',
             toneStats: parsed.toneStats || def.toneStats
           };
         } catch (err) {
@@ -1195,7 +1295,7 @@
             });
             var utter = new SpeechSynthesisUtterance(text);
             utter.lang = 'th-TH';
-            utter.rate = 0.85;
+            utter.rate = state.voiceMode === 'slow' ? 0.65 : 0.85;
             if (hasThai) {
               window.speechSynthesis.speak(utter);
               return;
@@ -1289,6 +1389,7 @@
         });
       }
 
+      /* DEFENSIVE HANDWRITING CANVAS WIDGET */
       function createCanvasWidget(container, item) {
         var box = document.createElement('div');
         box.className = 'canvas-box';
@@ -1301,104 +1402,263 @@
         status.textContent = 'Draw starting at the glowing green dot.';
         container.appendChild(status);
 
+        var toolbar = document.createElement('div');
+        toolbar.className = 'canvas-toolbar';
+
         var clearBtn = document.createElement('button');
         clearBtn.type = 'button';
         clearBtn.className = 'btn-secondary';
         clearBtn.textContent = 'Clear';
-        container.appendChild(clearBtn);
+        toolbar.appendChild(clearBtn);
 
-        var ctx = canvas.getContext('2d');
+        var adjustBtn = document.createElement('button');
+        adjustBtn.type = 'button';
+        adjustBtn.className = 'adjust-dot-btn';
+        adjustBtn.textContent = 'Adjust dot';
+        toolbar.appendChild(adjustBtn);
+
+        var resetDotBtn = document.createElement('button');
+        resetDotBtn.type = 'button';
+        resetDotBtn.className = 'reset-dot-btn';
+        resetDotBtn.textContent = 'Reset dot';
+        resetDotBtn.style.display = customDots[item.thai] ? 'inline-block' : 'none';
+        toolbar.appendChild(resetDotBtn);
+
+        // Always append toolbar immediately so buttons are never skipped
+        container.appendChild(toolbar);
+
+        var ctx = null;
+        try {
+          ctx = canvas.getContext('2d');
+        } catch (err) {
+          status.textContent = 'Canvas unavailable in this browser.';
+          return;
+        }
+        if (!ctx) {
+          status.textContent = 'Canvas 2D context unavailable.';
+          return;
+        }
+
+        var w = 300;
+        var h = 300;
         var strokes = [];
         var activeStroke = null;
-        var width = 320;
-        var height = 320;
+        var adjustMode = false;
+        var lastBox = {
+          left: 60,
+          right: 240,
+          top: 60,
+          bottom: 240,
+          dotX: 100,
+          dotY: 220
+        };
 
-        function redraw() {
-          ctx.clearRect(0, 0, width, height);
+        function getNormCoords() {
+          if (GLYPH_START_MAP[item.thai]) return GLYPH_START_MAP[item.thai];
+          return { x: 0.25, y: 0.25 };
+        }
 
-          ctx.save();
-          ctx.strokeStyle = '#E2E8F0';
-          ctx.lineWidth = 1;
-          ctx.setLineDash([5, 5]);
-          ctx.beginPath();
-          ctx.moveTo(width / 2, 16);
-          ctx.lineTo(width / 2, height - 16);
-          ctx.moveTo(16, height / 2);
-          ctx.lineTo(width - 16, height / 2);
-          ctx.stroke();
-          ctx.restore();
+        function getSavedOffset() {
+          var off = customDots[item.thai];
+          if (off && Number.isFinite(off.dx) && Number.isFinite(off.dy)) {
+            return off;
+          }
+          return { dx: 0, dy: 0 };
+        }
 
-          ctx.save();
-          ctx.fillStyle = 'rgba(100, 116, 139, 0.22)';
-          ctx.font = '700 ' + Math.round(width * 0.56) + 'px Sarabun, Thonburi, sans-serif';
+        function computeGlyphMetrics(fontSize) {
+          var cx = w / 2;
+          var cy = h / 2;
+          ctx.font = '400 ' + fontSize + 'px "Noto Sans Thai", "Thonburi", "Leelawadee UI", sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(item.thai, width / 2, height * 0.54);
-          ctx.restore();
 
-          var sx = item.startX * width;
-          var sy = item.startY * height;
-          ctx.save();
-          ctx.fillStyle = 'rgba(15, 118, 110, 0.2)';
-          ctx.beginPath();
-          ctx.arc(sx, sy, 20, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#0F766E';
-          ctx.beginPath();
-          ctx.arc(sx, sy, 7, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+          var left = cx - fontSize * 0.30;
+          var right = cx + fontSize * 0.30;
+          var top = cy - fontSize * 0.42;
+          var bottom = cy + fontSize * 0.42;
 
-          var list = activeStroke ? strokes.concat([activeStroke]) : strokes;
-          ctx.save();
-          ctx.strokeStyle = '#1E293B';
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          ctx.lineWidth = 6;
-          for (var i = 0; i < list.length; i++) {
-            var s = list[i];
-            if (s.length < 2) continue;
-            ctx.beginPath();
-            ctx.moveTo(s[0].x * width, s[0].y * height);
-            for (var j = 1; j < s.length; j++) {
-              ctx.lineTo(s[j].x * width, s[j].y * height);
+          try {
+            var m = ctx.measureText(item.thai);
+            if (m) {
+              var bLeft = Number.isFinite(m.actualBoundingBoxLeft) ? m.actualBoundingBoxLeft : NaN;
+              var bRight = Number.isFinite(m.actualBoundingBoxRight) ? m.actualBoundingBoxRight : NaN;
+              var bAscent = Number.isFinite(m.actualBoundingBoxAscent) ? m.actualBoundingBoxAscent : NaN;
+              var bDescent = Number.isFinite(m.actualBoundingBoxDescent) ? m.actualBoundingBoxDescent : NaN;
+
+              if (Number.isFinite(bLeft) && Number.isFinite(bRight) && (bLeft + bRight) > 4) {
+                left = cx - bLeft;
+                right = cx + bRight;
+              } else if (Number.isFinite(m.width) && m.width > 4) {
+                left = cx - m.width / 2;
+                right = cx + m.width / 2;
+              }
+
+              if (Number.isFinite(bAscent) && Number.isFinite(bDescent) && (bAscent + bDescent) > 4) {
+                top = cy - bAscent;
+                bottom = cy + bDescent;
+              }
             }
-            ctx.stroke();
+          } catch (err) {
+            // Keep safe fallback box
           }
-          ctx.restore();
-        }
 
-        function resize() {
-          var rect = box.getBoundingClientRect();
-          if (!rect.width) return;
-          var dpr = window.devicePixelRatio || 1;
-          width = rect.width;
-          height = rect.height;
-          canvas.width = Math.round(width * dpr);
-          canvas.height = Math.round(height * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          redraw();
-        }
+          var norm = getNormCoords();
+          var savedOffset = getSavedOffset();
+          var dotX = left + norm.x * (right - left) + savedOffset.dx;
+          var dotY = top + norm.y * (bottom - top) + savedOffset.dy;
 
-        function getPt(e) {
-          var rect = canvas.getBoundingClientRect();
+          if (!Number.isFinite(dotX)) dotX = cx - fontSize * 0.16;
+          if (!Number.isFinite(dotY)) dotY = cy + fontSize * 0.30;
+
           return {
-            x: Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
-            y: Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
+            cx: cx,
+            cy: cy,
+            left: left,
+            right: right,
+            top: top,
+            bottom: bottom,
+            dotX: dotX,
+            dotY: dotY
+          };
+        }
+
+        function redraw() {
+          try {
+            ctx.clearRect(0, 0, w, h);
+
+            var cx = w / 2;
+            var cy = h / 2;
+            var fontSize = Math.round(Math.min(w, h) * 0.62);
+            var gBox = computeGlyphMetrics(fontSize);
+            lastBox = gBox;
+
+            // Dashed light-gray crosshairs centered at (cx, cy)
+            ctx.save();
+            ctx.strokeStyle = '#E2E8F0';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(cx, 16);
+            ctx.lineTo(cx, h - 16);
+            ctx.moveTo(16, cy);
+            ctx.lineTo(w - 16, cy);
+            ctx.stroke();
+            ctx.restore();
+
+            // Ghost Thai glyph centered at (cx, cy)
+            ctx.save();
+            ctx.font = '400 ' + fontSize + 'px "Noto Sans Thai", "Thonburi", "Leelawadee UI", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#D1D5DB';
+            ctx.fillText(item.thai, cx, cy);
+            ctx.restore();
+
+            // Glowing green start dot (amber while adjusting)
+            var sx = gBox.dotX;
+            var sy = gBox.dotY;
+            ctx.save();
+            ctx.fillStyle = adjustMode ? 'rgba(217, 119, 6, 0.22)' : 'rgba(20, 184, 166, 0.24)';
+            ctx.beginPath();
+            ctx.arc(sx, sy, 20, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = adjustMode ? '#D97706' : '#0F6E6E';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 12, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.fillStyle = adjustMode ? '#D97706' : '#0F6E6E';
+            ctx.beginPath();
+            ctx.arc(sx, sy, 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // User strokes
+            var list = activeStroke ? strokes.concat([activeStroke]) : strokes;
+            ctx.save();
+            ctx.strokeStyle = '#1F2933';
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = 6;
+            for (var i = 0; i < list.length; i++) {
+              var s = list[i];
+              if (!s || s.length < 2) continue;
+              ctx.beginPath();
+              ctx.moveTo(s[0].x, s[0].y);
+              for (var j = 1; j < s.length; j++) {
+                ctx.lineTo(s[j].x, s[j].y);
+              }
+              ctx.stroke();
+            }
+            ctx.restore();
+          } catch (err) {
+            if (typeof console !== 'undefined' && console.warn) {
+              console.warn('Handwriting canvas draw error:', err);
+            }
+          }
+        }
+
+        function resizeAndDrawCanvas() {
+          try {
+            if (!box.isConnected) return;
+            var rect = box.getBoundingClientRect();
+            w = Math.max(rect.width || 0, 260);
+            h = Math.max(rect.height || 0, 260);
+            var dpr = Math.max(window.devicePixelRatio || 1, 1);
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            redraw();
+          } catch (err) {
+            if (typeof console !== 'undefined' && console.warn) {
+              console.warn('Handwriting canvas resize error:', err);
+            }
+          }
+        }
+
+        function getCssPt(e) {
+          var rect = canvas.getBoundingClientRect();
+          var rw = rect.width || w;
+          var rh = rect.height || h;
+          return {
+            x: Math.max(0, Math.min(w, ((e.clientX - rect.left) / rw) * w)),
+            y: Math.max(0, Math.min(h, ((e.clientY - rect.top) / rh) * h))
           };
         }
 
         canvas.addEventListener('pointerdown', function (e) {
           e.preventDefault();
+          var pt = getCssPt(e);
+
+          if (adjustMode) {
+            var norm = getNormCoords();
+            var baseX = lastBox.left + norm.x * (lastBox.right - lastBox.left);
+            var baseY = lastBox.top + norm.y * (lastBox.bottom - lastBox.top);
+            customDots[item.thai] = {
+              dx: Math.round((pt.x - baseX) * 10) / 10,
+              dy: Math.round((pt.y - baseY) * 10) / 10
+            };
+            saveCustomDots();
+            resetDotBtn.style.display = 'inline-block';
+            adjustMode = false;
+            adjustBtn.classList.remove('active');
+            adjustBtn.textContent = 'Adjust dot';
+            status.textContent = 'Start dot saved for ' + item.thai + '.';
+            status.classList.add('good');
+            redraw();
+            return;
+          }
+
           try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-          activeStroke = [getPt(e)];
+          activeStroke = [pt];
           redraw();
         });
 
         canvas.addEventListener('pointermove', function (e) {
-          if (!activeStroke) return;
+          if (!activeStroke || adjustMode) return;
           e.preventDefault();
-          activeStroke.push(getPt(e));
+          activeStroke.push(getCssPt(e));
           redraw();
         });
 
@@ -1407,11 +1667,25 @@
           if (e) {
             try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
           }
+          var isFirst = strokes.length === 0;
+          var startPt = activeStroke[0];
           strokes.push(activeStroke);
           activeStroke = null;
           redraw();
-          status.textContent = 'Nice stroke! Tap Clear to try again.';
-          status.classList.add('good');
+
+          if (isFirst) {
+            var dist = Math.hypot(startPt.x - lastBox.dotX, startPt.y - lastBox.dotY);
+            if (dist <= 34) {
+              status.textContent = 'Great start! Right on the green dot.';
+              status.classList.add('good');
+            } else {
+              status.textContent = 'Try starting inside the green dot.';
+              status.classList.remove('good');
+            }
+          } else {
+            status.textContent = 'Stroke added! Tap Clear to try again.';
+            status.classList.remove('good');
+          }
         }
 
         canvas.addEventListener('pointerup', endStroke);
@@ -1425,11 +1699,38 @@
           redraw();
         });
 
-        setTimeout(resize, 20);
+        adjustBtn.addEventListener('click', function () {
+          adjustMode = !adjustMode;
+          adjustBtn.classList.toggle('active', adjustMode);
+          adjustBtn.textContent = adjustMode ? 'Tap canvas...' : 'Adjust dot';
+          status.textContent = adjustMode
+            ? 'Tap anywhere on the letter to place the green start dot.'
+            : 'Draw starting at the glowing green dot.';
+          status.classList.remove('good');
+          redraw();
+        });
+
+        resetDotBtn.addEventListener('click', function () {
+          delete customDots[item.thai];
+          saveCustomDots();
+          resetDotBtn.style.display = 'none';
+          adjustMode = false;
+          adjustBtn.classList.remove('active');
+          adjustBtn.textContent = 'Adjust dot';
+          status.textContent = 'Start dot reset to default.';
+          status.classList.remove('good');
+          redraw();
+        });
+
+        window.addEventListener('resize', resizeAndDrawCanvas);
+        resizeAndDrawCanvas();
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(resizeAndDrawCanvas);
+        }
       }
 
       function createPitchWidget(container, item) {
-        var toneColor = TONE_COLORS[item.tone] || '#0F766E';
+        var toneColor = TONE_COLORS[item.tone] || '#0F6E6E';
         var pathD = TONE_SVG_PATHS[item.tone] || TONE_SVG_PATHS.Mid;
 
         var title = document.createElement('div');
@@ -1605,7 +1906,7 @@
         card.addEventListener('click', function () {
           card.classList.add('revealed');
           card.innerHTML =
-            '<span class="thai" style="font-size:3rem;font-weight:700;color:#0F766E;">' + item.word + '</span>' +
+            '<span class="thai" style="font-size:3rem;font-weight:700;color:#0F6E6E;">' + item.word + '</span>' +
             '<span style="font-size:1rem;font-weight:700;">' + item.roman + ' \u2014 ' + item.meaning + '</span>' +
             '<span style="font-size:0.8rem;color:#64748B;">' + item.consonantClass + ' Class \u00B7 ' + item.tone + ' Tone</span>';
           actions.style.display = 'flex';
@@ -1640,7 +1941,7 @@
 
         var toneBadge = document.createElement('span');
         toneBadge.className = 'tone-badge';
-        toneBadge.style.background = TONE_COLORS[item.tone] || '#0F766E';
+        toneBadge.style.background = TONE_COLORS[item.tone] || '#0F6E6E';
         toneBadge.textContent = item.tone + ' Tone';
 
         badges.appendChild(classBadge);
@@ -1686,7 +1987,7 @@
         else createRecallWidget(inner, item);
 
         var isLast = (state.currentItemIndex === items.length - 1) && (state.currentStep === 4);
-        document.getElementById('lessonNextBtn').textContent = isLast ? 'Complete Lesson' : 'Next';
+        document.getElementById('lessonNextBtn').textContent = isLast ? 'Complete Lesson' : 'Next \u2192';
         document.getElementById('lessonPrevBtn').disabled = (state.currentItemIndex === 0 && state.currentStep === 1);
       }
 
@@ -1780,7 +2081,7 @@
               detail.className = 'alpha-detail';
               detail.innerHTML =
                 '<div style="display:flex;align-items:center;gap:12px;">' +
-                  '<span class="thai" style="font-size:2.4rem;font-weight:700;color:#0F766E;">' + sel.thai + '</span>' +
+                  '<span class="thai" style="font-size:2.4rem;font-weight:700;color:#0F6E6E;">' + sel.thai + '</span>' +
                   '<div>' +
                     '<div style="font-weight:700;font-size:0.95rem;">' + sel.word + ' (' + sel.roman + ')</div>' +
                     '<div style="font-size:0.8rem;color:#64748B;">' + sel.name + ' \u00B7 ' + sel.tone + ' Tone</div>' +
@@ -1833,6 +2134,9 @@
       }
 
       function renderSettings() {
+        var voiceSelect = document.getElementById('voiceSelect');
+        if (voiceSelect) voiceSelect.value = state.voiceMode || 'auto';
+
         var jumpGrid = document.getElementById('lessonJumpGrid');
         jumpGrid.innerHTML = '';
         LESSONS.forEach(function (l) {
@@ -1985,6 +2289,11 @@
         document.getElementById('openSettingsBtn').addEventListener('click', function () {
           renderSettings();
           openDrawer('settingsDrawer');
+        });
+
+        document.getElementById('voiceSelect').addEventListener('change', function (e) {
+          state.voiceMode = e.target.value;
+          saveState();
         });
 
         document.getElementById('closeSettingsBtn').addEventListener('click', closeDrawers);
